@@ -1,0 +1,31 @@
+#+OPTIONS: ^:nil
+
+expect_test: each expect! checks the output printed since the previous one;
+a mismatch writes FILE.corrected with the actual output filled in.
+
+Linux and macOS.
+
+#+begin_src toml
+[[test]]
+name = "book"
+harness = false
+#+end_src
+
+#+begin_src rust
+use expect_test::expect;
+
+fn fill() {
+    println!("bid 100.25 x 3");
+    expect!("bid 100.25 x 3");
+}
+
+expect_test::main!(fill);
+#+end_src
+
+UPDATE_EXPECT=1 rewrites the source in place.
+
+#+begin_src sh
+make check
+#+end_src
+
+MIT, see LICENSE.
