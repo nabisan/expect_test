@@ -3,7 +3,7 @@
 expect_test: each expect! checks the output printed since the previous one;
 a mismatch writes FILE.corrected with the actual output filled in.
 
-Linux and macOS.
+Architectures: x86_64, arm64.
 
 #+begin_src toml
 [[test]]
