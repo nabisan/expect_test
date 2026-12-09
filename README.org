@@ -1,28 +1,11 @@
 #+OPTIONS: ^:nil
 
-expect_test: each expect! checks the output printed since the previous one;
-a mismatch writes FILE.corrected with the actual output filled in.
+expect_test: Inline output transcripts for tests.
+
+Each expect! checks the output since the previous one; a mismatch writes
+FILE.corrected, UPDATE_EXPECT=1 rewrites in place.
 
 Architectures: x86_64, arm64.
-
-#+begin_src toml
-[[test]]
-name = "book"
-harness = false
-#+end_src
-
-#+begin_src rust
-use expect_test::expect;
-
-fn fill() {
-    println!("bid 100.25 x 3");
-    expect!("bid 100.25 x 3");
-}
-
-expect_test::main!(fill);
-#+end_src
-
-UPDATE_EXPECT=1 rewrites the source in place.
 
 #+begin_src sh
 make check
